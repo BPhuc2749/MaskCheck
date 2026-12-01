@@ -1,0 +1,368 @@
+run_name: yolov8s-bifpn-wiou__mixed_aug__img512
+model: yolov8s-bifpn-wiou
+improvement: YOLOv8s-BiFPN P3-P5 + WIoU v3
+loss:
+  box: WIoU v3
+  classification: BCE
+  dfl: YOLOv8 DFL
+  wiou_ema_momentum: 0.01
+  wiou_alpha: 1.7
+  wiou_delta: 2.7
+baseline_reference: yolov8s
+pretrained: yolov8s.pt (COCO v8.3.0), backbone layers 0-9
+model_yaml: MaskCheck_Training_Preflight/yolov8s-bifpn.yaml
+bifpn_module: MaskCheck_Training_Preflight/bifpn.py
+pretrained_url: https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8s.pt
+pretrained_sha256: 1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a
+ultralytics_version: 8.4.204
+training_strategy: 'Stage 1: 10 epoch, freeze=10, LR 0.01; stage 2: nạp best.pt stage
+  1, freeze=0, resume=False, LR 0.003, tối đa 140 epoch.'
+close_mosaic: 10
+multi_scale: 0.0
+nbs: 16
+training_stages:
+  stage1:
+    epochs: 10
+    freeze: 10
+    lr0: 0.01
+    patience: 7
+  stage2:
+    epochs: 140
+    freeze: 0
+    lr0: 0.003
+    patience: 25
+    init: best.pt của stage 1
+    resume: false
+data_code: mixed_aug
+data_root: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented
+data_yaml: /kaggle/working/data_yolov8s-bifpn-wiou__mixed_aug__img512.yaml
+input_size: 512
+epochs_max: 150
+batch_size_global: 16
+optimizer: SGD
+lr0: 0.01
+lr0_stage2: 0.003
+lrf: 0.01
+momentum: 0.9
+weight_decay: 0.0005
+lr_scheduler: cosine (cos_lr=True) sau warmup, áp dụng ở cả 2 giai đoạn
+warmup_epochs: 3
+early_stopping:
+  stage1_patience: 7
+  stage2_patience: 25
+  metric: mAP@0.5 (val)
+best_checkpoint_metric: mAP@0.5 (val), cao nhất qua cả hai stage
+amp: true
+seed: 42
+deterministic: true
+class_map:
+  '0': with_mask
+  '1': without_mask
+architecture:
+  baseline:
+    params_M: 11.136
+    gflops: 18.33
+    n_detect_levels: 3
+    strides:
+    - 8
+    - 16
+    - 32
+  bifpn:
+    params_M: 9.696
+    gflops: 24.17
+    n_detect_levels: 3
+    strides:
+    - 8
+    - 16
+    - 32
+system:
+  gpu: 'Tesla T4, 15360 MiB, 580.178.04
+
+    Tesla T4, 15360 MiB, 580.178.04'
+  ram_gb: 33.7
+  cpu_count: 4
+  python: 3.13.16
+  torch: 2.11.0+cu130
+  cuda: '13.0'
+  ultralytics: 8.4.204
+augmentation_online: mặc định Ultralytics (xem train_args_stage1/2 sau khi train)
+  - giữ giống baseline
+train_args_stage1:
+  task: detect
+  mode: train
+  model: /kaggle/working/yolov8s-bifpn-wiou__mixed_aug__img512/MaskCheck_Training_Preflight/yolov8s-bifpn.yaml
+  data: /kaggle/working/data_yolov8s-bifpn-wiou__mixed_aug__img512.yaml
+  epochs: 10
+  time: null
+  patience: 7
+  batch: 16
+  imgsz: 512
+  save: true
+  save_period: -1
+  cache: false
+  device: '0'
+  workers: 2
+  project: /kaggle/working/yolov8s-bifpn-wiou__mixed_aug__img512/train
+  name: stage1
+  exist_ok: true
+  pretrained: true
+  cls_remap: true
+  optimizer: SGD
+  verbose: true
+  seed: 42
+  deterministic: true
+  single_cls: false
+  rect: false
+  cos_lr: true
+  close_mosaic: 10
+  resume: false
+  amp: true
+  fraction: 1.0
+  profile: false
+  freeze: 10
+  multi_scale: 0.0
+  compile: false
+  channels_last: null
+  overlap_mask: true
+  mask_ratio: 4
+  dropout: 0.0
+  val: true
+  split: val
+  save_json: false
+  conf: null
+  iou: 0.7
+  max_det: 300
+  quantize: null
+  dnn: false
+  plots: true
+  nms: null
+  tile: false
+  source: null
+  vid_stride: 1
+  stream_buffer: false
+  visualize: false
+  augment: false
+  agnostic_nms: false
+  classes: null
+  retina_masks: false
+  embed: null
+  show: false
+  save_frames: false
+  save_txt: false
+  save_conf: false
+  save_crop: false
+  show_labels: true
+  show_conf: true
+  show_boxes: true
+  line_width: null
+  format: torchscript
+  optimize: false
+  dynamic: false
+  simplify: true
+  opset: null
+  workspace: null
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  warmup_momentum: 0.9
+  warmup_bias_lr: 0.1
+  distill_model: null
+  dis: 6.0
+  box: 7.5
+  cls: 0.5
+  cls_pw: 0.0
+  dfl: 1.5
+  pose: 12.0
+  kobj: 1.0
+  rle: 1.0
+  angle: 1.0
+  dlog: 1.0
+  dgrad: 0.5
+  dlam: 1.0
+  nbs: 16
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  bgr: 0.0
+  mosaic: 1.0
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  copy_paste_mode: flip
+  auto_augment: randaugment
+  erasing: 0.4
+  cfg: null
+  tracker: tracktrack.yaml
+  save_dir: /kaggle/working/yolov8s-bifpn-wiou__mixed_aug__img512/train/stage1
+train_args_stage2:
+  task: detect
+  mode: train
+  model: /kaggle/working/yolov8s-bifpn-wiou__mixed_aug__img512/train/stage1/weights/best.pt
+  data: /kaggle/working/data_yolov8s-bifpn-wiou__mixed_aug__img512.yaml
+  epochs: 140
+  time: null
+  patience: 25
+  batch: 16
+  imgsz: 512
+  save: true
+  save_period: -1
+  cache: false
+  device: '0'
+  workers: 2
+  project: /kaggle/working/yolov8s-bifpn-wiou__mixed_aug__img512/train
+  name: stage2
+  exist_ok: true
+  pretrained: true
+  cls_remap: true
+  optimizer: SGD
+  verbose: true
+  seed: 42
+  deterministic: true
+  single_cls: false
+  rect: false
+  cos_lr: true
+  close_mosaic: 10
+  resume: false
+  amp: true
+  fraction: 1.0
+  profile: false
+  freeze: 0
+  multi_scale: 0.0
+  compile: false
+  channels_last: null
+  overlap_mask: true
+  mask_ratio: 4
+  dropout: 0.0
+  val: true
+  split: val
+  save_json: false
+  conf: null
+  iou: 0.7
+  max_det: 300
+  quantize: null
+  dnn: false
+  plots: true
+  nms: null
+  tile: false
+  source: null
+  vid_stride: 1
+  stream_buffer: false
+  visualize: false
+  augment: false
+  agnostic_nms: false
+  classes: null
+  retina_masks: false
+  embed: null
+  show: false
+  save_frames: false
+  save_txt: false
+  save_conf: false
+  save_crop: false
+  show_labels: true
+  show_conf: true
+  show_boxes: true
+  line_width: null
+  format: torchscript
+  optimize: false
+  dynamic: false
+  simplify: true
+  opset: null
+  workspace: null
+  lr0: 0.003
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  warmup_momentum: 0.9
+  warmup_bias_lr: 0.1
+  distill_model: null
+  dis: 6.0
+  box: 7.5
+  cls: 0.5
+  cls_pw: 0.0
+  dfl: 1.5
+  pose: 12.0
+  kobj: 1.0
+  rle: 1.0
+  angle: 1.0
+  dlog: 1.0
+  dgrad: 0.5
+  dlam: 1.0
+  nbs: 16
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  bgr: 0.0
+  mosaic: 1.0
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  copy_paste_mode: flip
+  auto_augment: randaugment
+  erasing: 0.4
+  cfg: null
+  tracker: tracktrack.yaml
+  save_dir: /kaggle/working/yolov8s-bifpn-wiou__mixed_aug__img512/train/stage2
+training_summary:
+  epochs_run_stage1: 10
+  epochs_run_stage2: 101
+  best_epoch_stage2: 76
+  selected_stage: 2
+  best_epoch_global: 86
+  best_val_mAP50: 0.90627
+inference:
+  nms_iou: 0.6
+  nms_grid_val_mAP50:
+    '0.45': 0.8857093897028545
+    '0.5': 0.8852675661657445
+    '0.6': 0.8865548282565068
+    '0.7': 0.8861972723121747
+  conf_threshold: 0.439
+  conf_selection: conf cho macro-F1 cao nhất trên val; NMS-IoU cho val mAP@0.5 cao
+    nhất; cố định khi test
+  map_conf: 0.001
+  max_det: 100
+train_time_min: 41.6
+peak_vram_mb: 4431
+epochs_run: 111
+params_million: 9.696
+gflops: 24.17
+weights_size_mb: 19.6
+results:
+  val:
+    mAP50: 0.8866
+    mAP50_95: 0.5279
+    AP75: 0.5729
+    precision_macro: 0.9185
+    recall_macro: 0.8367
+    f1_macro: 0.8757
+  test_kaggle:
+    mAP50: 0.8851
+    mAP50_95: 0.585
+    AP75: 0.6527
+    precision_macro: 0.9208
+    recall_macro: 0.8391
+    f1_macro: 0.877
+  test_VN:
+    mAP50: 0.8742
+    mAP50_95: 0.4826
+    AP75: 0.4684
+    precision_macro: 0.9
+    recall_macro: 0.813
+    f1_macro: 0.8538

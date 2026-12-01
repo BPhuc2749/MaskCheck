@@ -1,0 +1,26 @@
+# Local environments, generated files and deployment credentials
+.deploy-venv/
+.space-venv/
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/.runtime/
+**/Ultralytics/
+**/.ultralytics/
+deploy/.space-build/
+deploy/.test-results/
+.env
+.env.*
+!.env.example
+*.log
+# React is not part of this portfolio repository.
+BuildAppReact/
+BuildApp/GiaoDien/
+# Data, model artifacts and intermediate reports are distributed separately.
+MaskCheck_Dataset_Final/
+MaskCheck_Augmented/
+FaceMaskDetection_Kaggle_Augmented/
+tmp/
+*.pt
+*.onnx
+*.h5

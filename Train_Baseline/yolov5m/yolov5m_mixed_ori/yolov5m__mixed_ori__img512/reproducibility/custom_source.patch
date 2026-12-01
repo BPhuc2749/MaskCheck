@@ -1,0 +1,22 @@
+--- official/utils/metrics.py
++++ custom/utils/metrics.py
+@@ -18,7 +18,7 @@
+ 
+ def fitness(x):
+     """Calculates fitness of a model using weighted sum of metrics P, R, mAP50, mAP50-95."""
+-    w = [0.0, 0.0, 0.1, 0.9]  # weights for [P, R, mAP50, mAP50-95]
++    w = [0.0, 0.0, 1.0, 0.0]  # weights for [P, R, mAP50, mAP50-95]
+     return (x[:, :4] * w).sum(1)
+ 
+ 
+--- official/train.py
++++ custom/train.py
+@@ -232,7 +232,7 @@
+         loggers.on_params_update({"batch_size": batch_size})
+ 
+     # Optimizer
+-    nbs = 64  # nominal batch size
++    nbs = 16  # MaskCheck: nominal batch size
+     accumulate = max(round(nbs / batch_size), 1)  # accumulate loss before optimizing
+     hyp["weight_decay"] *= batch_size * accumulate / nbs  # scale weight_decay
+     optimizer = smart_optimizer(model, opt.optimizer, hyp["lr0"], hyp["momentum"], hyp["weight_decay"])

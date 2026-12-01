@@ -1,0 +1,128 @@
+{
+  "id": "SSDMobileNet_kaggle_aug",
+  "family": "SSDMobileNet",
+  "version": "kaggle_aug",
+  "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\SSDMobileNet\\MaskCheck_BoKaggle_Aug\\ssdlite_mbv3__BoKaggle_Aug__img512\\weights\\best.pt",
+  "dataset": "E:\\TGMT\\MaskCheck\\FaceMaskDetection_Kaggle_Augmented",
+  "checkpoint_sha256": "f08805db65e325c7da2b8dd70ca26413aa819b94177aa3aabcf5859b89f44d29",
+  "parameter_count": 2220380,
+  "parameter_count_unfused": 2220380,
+  "native_network_size": [
+    320,
+    320
+  ],
+  "checkpoint_epoch": 120,
+  "results": {
+    "val": {
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "with_mask",
+          "GT": 431,
+          "TP": 279,
+          "FP": 249,
+          "FN": 152,
+          "precision": 0.5284090909090909,
+          "recall": 0.6473317865429234,
+          "f1": 0.5818561001042754,
+          "AP50": 0.6081994159158617,
+          "AP50_95": 0.31566199346711243
+        },
+        {
+          "class_id": 1,
+          "class_name": "without_mask",
+          "GT": 111,
+          "TP": 36,
+          "FP": 67,
+          "FN": 75,
+          "precision": 0.34951456310679613,
+          "recall": 0.32432432432432434,
+          "f1": 0.3364485981308411,
+          "AP50": 0.22210908757068995,
+          "AP50_95": 0.11830869451391024
+        }
+      ],
+      "precision": 0.4389618270079435,
+      "recall": 0.4858280554336239,
+      "f1": 0.4591523491175582,
+      "map50": 0.4151542517432758,
+      "map50_95": 0.2169853439905113,
+      "selected_confidence": 0.2027977977977978,
+      "images": 123
+    },
+    "test_kaggle": {
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "with_mask",
+          "GT": 416,
+          "TP": 266,
+          "FP": 236,
+          "FN": 150,
+          "precision": 0.5298804780876494,
+          "recall": 0.6394230769230769,
+          "f1": 0.5795206971677559,
+          "AP50": 0.6146585590014765,
+          "AP50_95": 0.32404579487915275
+        },
+        {
+          "class_id": 1,
+          "class_name": "without_mask",
+          "GT": 116,
+          "TP": 32,
+          "FP": 34,
+          "FN": 84,
+          "precision": 0.48484848484848486,
+          "recall": 0.27586206896551724,
+          "f1": 0.3516483516483517,
+          "AP50": 0.30365112849642373,
+          "AP50_95": 0.18039549226231594
+        }
+      ],
+      "precision": 0.5073644814680671,
+      "recall": 0.45764257294429705,
+      "f1": 0.46558452440805376,
+      "map50": 0.4591548437489501,
+      "map50_95": 0.25222064357073437,
+      "selected_confidence": 0.2027977977977978,
+      "images": 123
+    },
+    "test_VN": {
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "with_mask",
+          "GT": 196,
+          "TP": 81,
+          "FP": 156,
+          "FN": 115,
+          "precision": 0.34177215189873417,
+          "recall": 0.413265306122449,
+          "f1": 0.37413394919168597,
+          "AP50": 0.3879467342792169,
+          "AP50_95": 0.10498796395304663
+        },
+        {
+          "class_id": 1,
+          "class_name": "without_mask",
+          "GT": 370,
+          "TP": 108,
+          "FP": 132,
+          "FN": 262,
+          "precision": 0.45,
+          "recall": 0.2918918918918919,
+          "f1": 0.3540983606557377,
+          "AP50": 0.25882629639055993,
+          "AP50_95": 0.059351823095210275
+        }
+      ],
+      "precision": 0.3958860759493671,
+      "recall": 0.3525785990071705,
+      "f1": 0.36411615492371185,
+      "map50": 0.3233865153348884,
+      "map50_95": 0.08216989352412846,
+      "selected_confidence": 0.2027977977977978,
+      "images": 136
+    }
+  }
+}

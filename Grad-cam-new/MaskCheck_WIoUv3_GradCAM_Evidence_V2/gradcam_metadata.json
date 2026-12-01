@@ -1,0 +1,48 @@
+{
+  "model_sha256": "6ab208a780907bf47e605cb69ad01477f8f6c75782b31edc4492e6557d876c28",
+  "selected_cases_sha256": "888c63621e9a65e4b3ad4fee3609175b6ddf06bcf31cf606b6211a1d254169ea",
+  "cases": [
+    {
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_VN/804_png.rf.6def4eabe474103082a27fdebe351367.jpg",
+      "anchor_idx": 5268,
+      "anchor_match_iou": 1.0,
+      "target_layer": 21,
+      "original_score": 0.9315077066421509
+    },
+    {
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_VN/306_png.rf.3e66f87fbca7a673f1caf22abcd1ad8b.jpg",
+      "anchor_idx": 5240,
+      "anchor_match_iou": 1.0,
+      "target_layer": 21,
+      "original_score": 0.9455692172050476
+    },
+    {
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_kaggle/maksssksksss716.PNG",
+      "anchor_idx": 4720,
+      "anchor_match_iou": 1.0,
+      "target_layer": 18,
+      "original_score": 0.9405025243759155
+    },
+    {
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_VN/8_jpg.rf.1adfcf4bfb5b4e8b020150192a0c7ffd.jpg",
+      "anchor_idx": 1421,
+      "anchor_match_iou": 1.0,
+      "target_layer": 15,
+      "original_score": 0.6461039781570435
+    },
+    {
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_kaggle/maksssksksss516.PNG",
+      "anchor_idx": 1807,
+      "anchor_match_iou": 1.0,
+      "target_layer": 15,
+      "original_score": 0.6992554068565369
+    },
+    {
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_VN/903_png.rf.d61228e514339fb2cd7d849caabea630.jpg",
+      "anchor_idx": 4770,
+      "anchor_match_iou": 1.0,
+      "target_layer": 18,
+      "original_score": 0.7591842412948608
+    }
+  ]
+}

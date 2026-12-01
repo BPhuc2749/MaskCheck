@@ -1,0 +1,157 @@
+[
+  {
+    "id": "yolov5s_kaggle_aug",
+    "family": "yolov5s",
+    "version": "kaggle_aug",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov5s\\yolov5s_kaggle_aug\\yolov5s__kaggle_aug__img512\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\FaceMaskDetection_Kaggle_Augmented",
+    "checkpoint_sha256": "e80a8554bb5796273d97402dc5051874868561986c10b426d705a35c46041f7a",
+    "parameter_count": 7015519,
+    "parameter_count_unfused": 7025023,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 7.572026333170167,
+      "median_ms": 5.771549998826231,
+      "p95_ms": 11.774224998589489,
+      "std_ms": 2.8146003827459714,
+      "fps": 132.06504520717002
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 12.83638633331672,
+      "median_ms": 13.005350001549232,
+      "p95_ms": 23.392880000028526,
+      "std_ms": 5.254083312953762,
+      "fps": 77.90354497235016
+    }
+  },
+  {
+    "id": "yolov5m_kaggle_aug",
+    "family": "yolov5m",
+    "version": "kaggle_aug",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov5m\\yolov5m_kaggle_aug\\yolov5m__kaggle_aug__img512\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\FaceMaskDetection_Kaggle_Augmented",
+    "checkpoint_sha256": "cdc21e5089d39aac94c061ba00b380e1e42239554d08cd0f929ad1a393b4cdc3",
+    "parameter_count": 20856975,
+    "parameter_count_unfused": 20875359,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 12.488512999940818,
+      "median_ms": 12.297650000618887,
+      "p95_ms": 13.901305000581488,
+      "std_ms": 0.8113194346876087,
+      "fps": 80.07358442151912
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 17.169033666711282,
+      "median_ms": 15.859450000789366,
+      "p95_ms": 23.55575499786937,
+      "std_ms": 3.435518604249028,
+      "fps": 58.24439624338796
+    }
+  },
+  {
+    "id": "yolov8s_kaggle_aug",
+    "family": "yolov8s",
+    "version": "kaggle_aug",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov8s\\yolov8s_kaggle_aug\\yolov8s__kaggle_aug__img512\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\FaceMaskDetection_Kaggle_Augmented",
+    "checkpoint_sha256": "083ead5f0027f5da0f80c3f4158ccfd488777654a7ec195340a287ccbb6859ae",
+    "parameter_count": 11126358,
+    "parameter_count_unfused": 11136374,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 9.238162000037846,
+      "median_ms": 9.076899999854504,
+      "p95_ms": 10.628379998706805,
+      "std_ms": 1.0310006860324812,
+      "fps": 108.24664040270167
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 13.552992333364577,
+      "median_ms": 13.16315000076429,
+      "p95_ms": 21.355134999794245,
+      "std_ms": 3.7761804136097425,
+      "fps": 73.78444371566664
+    }
+  },
+  {
+    "id": "yolov8m_kaggle_aug",
+    "family": "yolov8m",
+    "version": "kaggle_aug",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov8m\\yolov8m_kaggle_aug\\yolov8m__kaggle_aug__img512\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\FaceMaskDetection_Kaggle_Augmented",
+    "checkpoint_sha256": "099cc218a9a6b414bb24e71b8fa399df78b48ab6e07de5045e616075bd16386b",
+    "parameter_count": 25840918,
+    "parameter_count_unfused": 25857478,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 17.552049333232087,
+      "median_ms": 17.176749997815932,
+      "p95_ms": 20.38130000255478,
+      "std_ms": 1.1660312682946026,
+      "fps": 56.97340413159932
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 21.89962600006159,
+      "median_ms": 20.75055000022985,
+      "p95_ms": 28.118679998988227,
+      "std_ms": 3.0711179354474085,
+      "fps": 45.66288027006432
+    }
+  },
+  {
+    "id": "SSDMobileNet_kaggle_aug",
+    "family": "SSDMobileNet",
+    "version": "kaggle_aug",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\SSDMobileNet\\MaskCheck_BoKaggle_Aug\\ssdlite_mbv3__BoKaggle_Aug__img512\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\FaceMaskDetection_Kaggle_Augmented",
+    "checkpoint_sha256": "f08805db65e325c7da2b8dd70ca26413aa819b94177aa3aabcf5859b89f44d29",
+    "parameter_count": 2220380,
+    "parameter_count_unfused": 2220380,
+    "native_network_size": [
+      320,
+      320
+    ],
+    "fused": false,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 14.285758999964552,
+      "median_ms": 11.533200000485522,
+      "p95_ms": 22.11784000010084,
+      "std_ms": 4.8905016694600185,
+      "fps": 69.99978090085948
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 20.57176733334927,
+      "median_ms": 18.182250001700595,
+      "p95_ms": 34.60015999917234,
+      "std_ms": 8.435359646226505,
+      "fps": 48.61031061628242
+    }
+  }
+]

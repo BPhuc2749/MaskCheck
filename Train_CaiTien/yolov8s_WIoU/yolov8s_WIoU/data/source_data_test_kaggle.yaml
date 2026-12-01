@@ -1,0 +1,10 @@
+path: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented
+
+train: images/train
+val: images/val
+test: images/test_kaggle
+
+nc: 2
+names:
+  0: with_mask
+  1: without_mask

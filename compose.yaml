@@ -1,0 +1,10 @@
+services:
+  maskcheck:
+    build: .
+    image: maskcheck:local
+    ports:
+      - "127.0.0.1:8765:8765"
+    init: true
+    restart: unless-stopped
+    mem_limit: 3g
+    cpus: 2.0

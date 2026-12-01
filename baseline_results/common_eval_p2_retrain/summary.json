@@ -1,0 +1,130 @@
+[
+  {
+    "id": "yolov8s_p2_retrain",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "/mnt/e/TGMT/MaskCheck/Train_CaiTien/yolov8s_p2/yolov8s-p2/weights/best.pt",
+    "dataset": "/mnt/e/TGMT/MaskCheck/MaskCheck_Augmented",
+    "checkpoint_sha256": "00817f6c04895ecde8df4affa697d80a5d8b060ce9395529f38da685fff70b86",
+    "parameter_count": 10848408,
+    "parameter_count_unfused": 10859064,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "checkpoint_epoch": -1,
+    "results": {
+      "val": {
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "with_mask",
+            "GT": 654,
+            "TP": 556,
+            "FP": 31,
+            "FN": 98,
+            "precision": 0.9471890971039182,
+            "recall": 0.8501529051987767,
+            "f1": 0.8960515713134568,
+            "AP50": 0.918352849807311,
+            "AP50_95": 0.590418821469261
+          },
+          {
+            "class_id": 1,
+            "class_name": "without_mask",
+            "GT": 532,
+            "TP": 419,
+            "FP": 42,
+            "FN": 113,
+            "precision": 0.9088937093275488,
+            "recall": 0.7875939849624061,
+            "f1": 0.8439073514602217,
+            "AP50": 0.8751804031738407,
+            "AP50_95": 0.4761254552869259
+          }
+        ],
+        "precision": 0.9280414032157335,
+        "recall": 0.8188734450805915,
+        "f1": 0.8699794613868392,
+        "map50": 0.8967666264905758,
+        "map50_95": 0.5332721383780934,
+        "selected_confidence": 0.5574424424424425,
+        "images": 258
+      },
+      "test_kaggle": {
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "with_mask",
+            "GT": 416,
+            "TP": 366,
+            "FP": 22,
+            "FN": 50,
+            "precision": 0.9432989690721649,
+            "recall": 0.8798076923076923,
+            "f1": 0.9104477611940298,
+            "AP50": 0.9451489546358817,
+            "AP50_95": 0.658385699263172
+          },
+          {
+            "class_id": 1,
+            "class_name": "without_mask",
+            "GT": 116,
+            "TP": 76,
+            "FP": 11,
+            "FN": 40,
+            "precision": 0.8735632183908046,
+            "recall": 0.6551724137931034,
+            "f1": 0.7487684729064039,
+            "AP50": 0.8058845855784823,
+            "AP50_95": 0.49160097525342383
+          }
+        ],
+        "precision": 0.9084310937314848,
+        "recall": 0.7674900530503979,
+        "f1": 0.8296081170502169,
+        "map50": 0.875516770107182,
+        "map50_95": 0.5749933372582979,
+        "selected_confidence": 0.5574424424424425,
+        "images": 123
+      },
+      "test_VN": {
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "with_mask",
+            "GT": 196,
+            "TP": 141,
+            "FP": 6,
+            "FN": 55,
+            "precision": 0.9591836734693877,
+            "recall": 0.7193877551020408,
+            "f1": 0.8221574344023325,
+            "AP50": 0.8629294469279678,
+            "AP50_95": 0.4944057900762311
+          },
+          {
+            "class_id": 1,
+            "class_name": "without_mask",
+            "GT": 370,
+            "TP": 300,
+            "FP": 29,
+            "FN": 70,
+            "precision": 0.9118541033434651,
+            "recall": 0.8108108108108109,
+            "f1": 0.8583690987124464,
+            "AP50": 0.8826708817214897,
+            "AP50_95": 0.46474389408855893
+          }
+        ],
+        "precision": 0.9355188884064264,
+        "recall": 0.7650992829564258,
+        "f1": 0.8402632665573895,
+        "map50": 0.8728001643247287,
+        "map50_95": 0.47957484208239504,
+        "selected_confidence": 0.5574424424424425,
+        "images": 136
+      }
+    }
+  }
+]

@@ -1,0 +1,89 @@
+run_name: yolov8s-bifpn__BoMix_Aug__img512
+model:
+  name: yolov8s-bifpn
+  yaml: /kaggle/working/MaskCheck_Training_Preflight/yolov8s-bifpn.yaml
+  ultralytics: 8.4.204
+  bifpn_build: 2026-11-11-bifpn-v1
+  params: 9695871
+  best_pt_bytes: 19605928
+dataset:
+  name: BoMix_Aug
+  root: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented
+  train_yaml: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_kaggle.yaml
+  test_kaggle_yaml: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_kaggle.yaml
+  test_vn_yaml: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_VN.yaml
+  counts:
+    train: 1852
+    val: 258
+    test_kaggle: 123
+    test_VN: 136
+  class_names:
+    '0': with_mask
+    '1': without_mask
+training:
+  optimizer: SGD
+  momentum: 0.9
+  lr0_phase1: 0.01
+  lr0_phase2: 0.001
+  lrf: 0.01
+  weight_decay: 0.0005
+  cos_lr: true
+  warmup_epochs: 3.0
+  patience: 25
+  epochs_total: 120
+  batch_global: 16
+  imgsz: 512
+  amp: true
+  seed: 42
+  deterministic: true
+  best_metric: metrics/mAP50(B)
+  phases:
+  - name: phase1
+    epochs: 40
+    lr0: 0.01
+    freeze: 10
+  - name: phase2
+    epochs: 80
+    lr0: 0.001
+    freeze: 0
+environment:
+  python: 3.13.16
+  platform: Linux-6.18.55+-x86_64-with-glibc2.39
+  torch: 2.11.0+cu130
+  torchvision: 0.26.0+cu130
+  cuda: '13.0'
+  gpu:
+  - index: 0
+    name: Tesla T4
+    vram_mib: 14911
+  - index: 1
+    name: Tesla T4
+    vram_mib: 14911
+  ram_gib: 31.3
+training_stats:
+  train_time_s: 2044.5
+  phase1:
+    phase: phase1
+    run_name: yolov8s-bifpn__BoMix_Aug__img512__phase1
+    epochs: 40
+    lr0: 0.01
+    freeze: 10
+    duration_s: 724.07
+    peak_vram_mib: 826
+    params: 9695871
+    best_pt_bytes: 19601192
+  phase2:
+    phase: phase2
+    run_name: yolov8s-bifpn__BoMix_Aug__img512
+    epochs: 80
+    lr0: 0.001
+    freeze: 0
+    duration_s: 1320.45
+    peak_vram_mib: 1431
+    params: 9695871
+    best_pt_bytes: 19605928
+evaluation:
+  locked_confidence: 0.37237237237237236
+  nms_iou: 0.7
+  best_metric: metrics/mAP50(B)
+created_at_utc: '2026-11-11T11:43:24.763792+00:00'

@@ -1,0 +1,4 @@
+.venv/
+.ultralytics/
+.runtime/
+__pycache__/

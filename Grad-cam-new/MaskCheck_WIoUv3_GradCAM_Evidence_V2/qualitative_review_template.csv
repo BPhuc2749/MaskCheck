@@ -1,0 +1,7 @@
+figure,kind,split,pred_class,reviewer,relevant_face_mask_yes_partial_no,reason,notes
+Figure_01,correct_TP,test_VN,with_mask,,,,
+Figure_02,correct_TP,test_VN,without_mask,,,,
+Figure_03,correct_TP,test_kaggle,without_mask,,,,
+Figure_04,wrong_class,test_VN,without_mask,,,,
+Figure_05,localization,test_kaggle,with_mask,,,,
+Figure_06,false_positive,test_VN,without_mask,,,,

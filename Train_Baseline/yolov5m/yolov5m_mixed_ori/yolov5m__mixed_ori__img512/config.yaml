@@ -1,0 +1,37 @@
+project: MaskCheck
+model: YOLOv5m original
+dataset: mixed_ori
+repository: https://github.com/ultralytics/yolov5
+repository_commit: 0a85386d269bf8b49873a24591491c1a4b7024a8
+pretrained:
+  source: YOLOv5 v7.0 COCO pretrained
+  file: reproducibility/yolov5m_pretrained.pt
+  sha256: 61d933360ba5a7733a36764996c800287d973889d875227f5beedd2473a97a56
+training:
+  epochs_completed: 86
+  max_epochs: 120
+  best_epoch: 61
+  global_batch: 16
+  image_size: 512
+  optimizer: SGD
+  patience: 25
+  seed: 42
+  source_archive: reproducibility/yolov5_custom_source.tar.gz
+  training_plan: reproducibility/training_plan.yaml
+selection:
+  checkpoint: weights/best.pt
+  metric: Validation mAP@0.5
+  best_sha256: 84cebdef748b10b68f92744e8c992cc6e7a1b85501742585f06f461782e86028
+evaluation:
+  protocol: eval/evaluation_protocol.json
+  confidence: 0.6023973973973974
+  ap_confidence: 0.001
+  nms_iou: 0.6
+  matching_iou: 0.5
+benchmark:
+  file: benchmark/latency_summary.json
+  hardware: Tesla T4 GPU 0
+  precision: FP16
+  batch: 1
+  image_size: 512
+notebook_delivery: separate authentic Kaggle .ipynb

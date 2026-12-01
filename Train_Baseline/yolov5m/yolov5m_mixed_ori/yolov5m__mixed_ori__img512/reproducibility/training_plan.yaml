@@ -1,0 +1,110 @@
+project: MaskCheck
+run_name: yolov5m__mixed_ori__img512
+model: YOLOv5m original
+dataset: mixed_ori
+dataset_counts:
+  train: 1228
+  val: 258
+  test_kaggle: 123
+  test_VN: 136
+classes:
+  0: with_mask
+  1: without_mask
+source:
+  repository: ultralytics/yolov5
+  commit: 0a85386d269bf8b49873a24591491c1a4b7024a8
+  original_directory: /kaggle/working/MaskCheck_YOLOv5_Source
+  custom_directory: /kaggle/working/MaskCheck_YOLOv5_Custom
+  patch_file: /kaggle/working/MaskCheck_YOLOv5_Preflight/custom_source.patch
+checkpoint_selection:
+  metric: validation_mAP50
+  fitness_weights:
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  early_stopping_metric: validation_mAP50
+batch:
+  global_batch: 16
+  per_gpu_batch: 8
+  nominal_batch: 16
+software:
+  python: 3.13.16
+  torch: 2.11.0+cu130
+  cuda: '13.0'
+hardware:
+  gpu_count: 2
+  gpu_names:
+  - Tesla T4
+  - Tesla T4
+pretrained:
+  weights: /kaggle/working/yolov5m.pt
+  sha256: 61d933360ba5a7733a36764996c800287d973889d875227f5beedd2473a97a56
+hyperparameters:
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  box: 0.05
+  cls: 0.5
+  cls_pw: 1.0
+  obj: 1.0
+  obj_pw: 1.0
+  iou_t: 0.2
+  anchor_t: 4.0
+  fl_gamma: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+  copy_paste: 0.0
+training_command:
+- /usr/bin/python3
+- -m
+- torch.distributed.run
+- --standalone
+- --nnodes=1
+- --nproc_per_node=2
+- /kaggle/working/MaskCheck_YOLOv5_Custom/train.py
+- --weights
+- /kaggle/working/yolov5m.pt
+- --data
+- /kaggle/input/datasets/phtranth/bomix-og/MaskCheck_Dataset_Final/data_test_kaggle.yaml
+- --hyp
+- /kaggle/working/MaskCheck_YOLOv5_Preflight/hyp.maskcheck.yaml
+- --epochs
+- '120'
+- --batch-size
+- '16'
+- --imgsz
+- '512'
+- --device
+- 0,1
+- --optimizer
+- SGD
+- --cos-lr
+- --patience
+- '25'
+- --seed
+- '42'
+- --workers
+- '4'
+- --save-period
+- '10'
+- --project
+- /kaggle/working
+- --name
+- yolov5m__mixed_ori__img512
+- --exist-ok
+training_started: false

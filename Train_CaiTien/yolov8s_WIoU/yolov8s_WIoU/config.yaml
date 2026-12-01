@@ -1,0 +1,51 @@
+model: yolov8s
+pretrained: yolov8s.pt from assets release v8.3.0
+data_code: mixed_aug
+data_root: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented
+input: 512
+seed: 42
+loss: WIoU v3 box regression; YOLOv8 BCE classification and DFL retained
+global_batch: 16
+optimizer: SGD
+momentum: 0.9
+weight_decay: 0.0005
+scheduler: cosine with warmup
+max_epochs: 150
+online_augmentation:
+  mosaic: 1.0
+  fliplr: 0.5
+  close_mosaic: 10
+checkpoint_selection: highest validation mAP50 across frozen and unfrozen stages
+output_format: MaskCheck Format 4
+pretrained_asset:
+  url: https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8s.pt
+  sha256: 1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a
+  initialization: exact yolov8s v8.3.0 COCO checkpoint
+staged_finetuning:
+  stage1:
+    epochs_max: 10
+    backbone_layers_frozen: 10
+    lr0: 0.01
+    checkpoint: /kaggle/working/yolov8s__mixed_aug__img512/stage1_frozen/weights/best.pt
+  stage2:
+    epochs_max: 140
+    backbone_layers_frozen: 0
+    lr0: 0.003
+    initialized_from: /kaggle/working/yolov8s__mixed_aug__img512/stage1_frozen/weights/best.pt
+    checkpoint: /kaggle/working/yolov8s__mixed_aug__img512/stage2_unfrozen/weights/best.pt
+  selected_stage: stage2_unfrozen
+  selection: highest validation mAP50 across stages
+training_result:
+  train_seconds: 1452.860372957
+  epochs_completed: 79
+  max_val_mAP50: 0.90754
+  peak_VRAM_allocated_GB: 2.4374032020568848
+  peak_VRAM_reserved_GB: 3.07421875
+  actual_AMP: true
+  parameters: 11136374
+  best_weights_bytes: 22493162
+  last_weights_bytes: 22493162
+selected_thresholds:
+  confidence: 0.35
+  nms_iou: 0.5
+  val_macro_F1: 0.8743899057439599

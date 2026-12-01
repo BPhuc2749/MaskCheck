@@ -1,0 +1,90 @@
+run_name: yolov5m__mixed_aug__img512
+model: yolov5m
+dataset: mixed_aug
+dataset_root: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented
+dataset_yamls:
+  train: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_kaggle.yaml
+  test_kaggle: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_kaggle.yaml
+  test_VN: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_VN.yaml
+dataset_counts:
+  train:
+    images: 1852
+    GT:
+    - 4142
+    - 4000
+  val:
+    images: 258
+    GT:
+    - 654
+    - 532
+  test_kaggle:
+    images: 123
+    GT:
+    - 416
+    - 116
+  test_VN:
+    images: 136
+    GT:
+    - 196
+    - 370
+classes:
+  0: with_mask
+  1: without_mask
+training:
+  epochs: 200
+  patience: 20
+  imgsz: 512
+  global_batch: 32
+  batch_per_gpu: 16
+  nbs: 32
+  device: 0,1
+  optimizer: SGD
+  cosine_lr: true
+  seed: 42
+  workers_per_rank: 2
+  best_metric: validation mAP50
+  hyperparameters:
+    lr0: 0.01
+    lrf: 0.01
+    momentum: 0.9
+    weight_decay: 0.0005
+    warmup_epochs: 3.0
+    warmup_momentum: 0.9
+    warmup_bias_lr: 0.1
+    box: 0.05
+    cls: 0.5
+    cls_pw: 1.0
+    obj: 1.0
+    obj_pw: 1.0
+    iou_t: 0.2
+    anchor_t: 4.0
+    fl_gamma: 0.0
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    degrees: 0.0
+    translate: 0.1
+    scale: 0.5
+    shear: 0.0
+    perspective: 0.0
+    flipud: 0.0
+    fliplr: 0.5
+    mosaic: 1.0
+    mixup: 0.0
+    copy_paste: 0.0
+software:
+  python: 3.13.16
+  torch: 2.11.0+cu130
+  torchvision: 0.26.0+cu130
+  cuda: '13.0'
+  yolov5_tag: v7.0
+  yolov5_commit: 915bbf294bb74c859f0b41f1c23bc395014ea679
+hardware:
+  gpus:
+  - Tesla T4
+  - Tesla T4
+  gpu_vram_gib:
+  - 14.56219482421875
+  - 14.56219482421875
+  ram_gib: 31.346599578857422
+pretrained_sha256: 61d933360ba5a7733a36764996c800287d973889d875227f5beedd2473a97a56

@@ -1,0 +1,188 @@
+run_name: yolov8s__mixed_ori__img512
+model: yolov8s
+pretrained: /kaggle/working/yolov8/yolov8s.pt (COCO)
+data_code: mixed_ori
+data_root: /kaggle/input/datasets/phtranth/bomix-og/MaskCheck_Dataset_Final
+data_yaml: /kaggle/working/data_mixed_ori.yaml
+input_size: 512
+epochs_max: 100
+batch_size_global: 32
+optimizer: SGD
+lr0: 0.01
+lrf: 0.01
+weight_decay: 0.0005
+lr_scheduler: cosine (--cos-lr) sau warmup
+warmup_epochs: 3
+momentum: 0.9
+early_stopping:
+  patience: 20
+  metric: mAP@0.5 (val)
+best_checkpoint_metric: mAP@0.5 (val)
+amp: tự động bật trên GPU CUDA (YOLOv8)
+seed: 42
+class_map:
+  '0': with_mask
+  '1': without_mask
+augmentation_online_hyp:
+  task: detect
+  mode: train
+  model: null
+  data: null
+  epochs: 100
+  time: null
+  patience: 100
+  batch: 16
+  imgsz: 640
+  save: true
+  save_period: -1
+  cache: false
+  device: null
+  workers: 8
+  project: null
+  name: null
+  exist_ok: false
+  pretrained: true
+  cls_remap: true
+  optimizer: auto
+  verbose: true
+  seed: 0
+  deterministic: true
+  single_cls: false
+  rect: false
+  cos_lr: false
+  close_mosaic: 10
+  resume: false
+  amp: true
+  fraction: 1.0
+  profile: false
+  freeze: null
+  multi_scale: 0.0
+  compile: false
+  channels_last: null
+  overlap_mask: true
+  mask_ratio: 4
+  dropout: 0.0
+  val: true
+  split: val
+  save_json: false
+  conf: null
+  iou: 0.7
+  max_det: 300
+  quantize: null
+  dnn: false
+  plots: true
+  nms: null
+  source: null
+  vid_stride: 1
+  stream_buffer: false
+  visualize: false
+  augment: false
+  agnostic_nms: false
+  classes: null
+  retina_masks: false
+  embed: null
+  show: false
+  save_frames: false
+  save_txt: false
+  save_conf: false
+  save_crop: false
+  show_labels: true
+  show_conf: true
+  show_boxes: true
+  line_width: null
+  format: torchscript
+  optimize: false
+  dynamic: false
+  simplify: true
+  opset: null
+  workspace: null
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  distill_model: null
+  dis: 6.0
+  box: 7.5
+  cls: 0.5
+  cls_pw: 0.0
+  dfl: 1.5
+  pose: 12.0
+  kobj: 1.0
+  rle: 1.0
+  angle: 1.0
+  dlog: 1.0
+  dgrad: 0.5
+  dlam: 1.0
+  nbs: 64
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  bgr: 0.0
+  mosaic: 1.0
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  copy_paste_mode: flip
+  auto_augment: randaugment
+  erasing: 0.4
+  cfg: null
+  tracker: tracktrack.yaml
+system:
+  gpu: 'Tesla T4, 15360 MiB, 580.178.04
+
+    Tesla T4, 15360 MiB, 580.178.04'
+  ram_gb: 33.7
+  cpu_count: 4
+  python: 3.13.16
+  torch: 2.11.0+cu130
+  cuda: '13.0'
+  yolov8_commit: c4e0ba931
+inference:
+  nms_iou: 0.5
+  nms_grid_val_mAP50:
+    '0.45': 0.8888003447515584
+    '0.5': 0.8897804243499581
+    '0.6': 0.8885969977362411
+    '0.7': 0.8881752475458324
+  conf_threshold: 0.451
+  conf_selection: conf cho macro-F1 cao nhất trên val; NMS-IoU cho val mAP@0.5 cao
+    nhất; cố định khi test
+  map_conf: 0.001
+  max_det: 100
+train_time_min: 18.6
+peak_vram_mb: 6267
+epochs_run: 77
+params_million: 11.136
+weights_size_mb: 22.49
+results:
+  val:
+    mAP50: 0.8898
+    mAP50_95: 0.536
+    AP75: 0.5837
+    precision_macro: 0.9199
+    recall_macro: 0.8348
+    f1_macro: 0.8753
+  test_kaggle:
+    mAP50: 0.8883
+    mAP50_95: 0.6094
+    AP75: 0.7222
+    precision_macro: 0.913
+    recall_macro: 0.8314
+    f1_macro: 0.8701
+  test_VN:
+    mAP50: 0.8725
+    mAP50_95: 0.4799
+    AP75: 0.4221
+    precision_macro: 0.9124
+    recall_macro: 0.8083
+    f1_macro: 0.8567

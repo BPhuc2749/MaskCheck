@@ -1,0 +1,10 @@
+{
+  "python": "3.11.14 | packaged by conda-forge | (main, Jan 26 2026, 23:39:55) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch": "2.11.0.dev20251228+cu128",
+  "torchvision": "0.25.0.dev20251228+cu128",
+  "ultralytics": "8.4.12",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "gpu_total_memory": 8546484224
+}

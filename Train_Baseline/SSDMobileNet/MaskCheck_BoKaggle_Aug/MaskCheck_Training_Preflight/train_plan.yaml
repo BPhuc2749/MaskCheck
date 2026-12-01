@@ -1,0 +1,40 @@
+run_name: ssdlite_mbv3__BoKaggle_Aug__img512
+model: ssdlite_mbv3
+pretrained_weights: torchvision SSDLite320_MobileNet_V3_Large_Weights.COCO_V1
+dataset: BoKaggle_Aug
+dataset_root: /kaggle/input/datasets/phtranth/bokaggle-aug/FaceMaskDetection_Kaggle_Augmented
+train_yaml: /kaggle/input/datasets/phtranth/bokaggle-aug/FaceMaskDetection_Kaggle_Augmented/data_test_kaggle.yaml
+test_vn_yaml: /kaggle/input/datasets/phtranth/bokaggle-aug/FaceMaskDetection_Kaggle_Augmented/data_test_VN.yaml
+validation_metric_for_best: val_map50
+classes:
+  0: with_mask
+  1: without_mask
+software:
+  torchvision: 0.26.0+cu130
+  torch: 2.11.0+cu130
+  cuda: '13.0'
+hardware:
+  gpu_count: 2
+  gpu_names:
+  - Tesla T4
+  - Tesla T4
+train_args:
+  epochs: 120
+  imgsz: 512
+  batch_per_gpu: 16
+  device:
+  - 0
+  - 1
+  optimizer: SGD
+  lr0: 0.001
+  momentum: 0.9
+  weight_decay: 4.0e-05
+  scheduler: warmup_cosine
+  warmup_epochs: 3
+  patience: 25
+  amp: true
+  ema_decay: 0.999
+  seed: 42
+  workers: 4
+  channels_last: 0
+created_at_utc: '2026-11-04T19:11:29.927956+00:00'
