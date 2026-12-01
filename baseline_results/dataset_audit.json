@@ -1,0 +1,54 @@
+{
+  "MaskCheck_Dataset_Final": {
+    "train": {
+      "images": 1228,
+      "label_files": 1228,
+      "with_mask": 3288,
+      "without_mask": 2468
+    },
+    "val": {
+      "images": 258,
+      "label_files": 258,
+      "with_mask": 654,
+      "without_mask": 532
+    },
+    "test_kaggle": {
+      "images": 123,
+      "label_files": 123,
+      "with_mask": 416,
+      "without_mask": 116
+    },
+    "test_VN": {
+      "images": 136,
+      "label_files": 136,
+      "with_mask": 196,
+      "without_mask": 370
+    }
+  },
+  "MaskCheck_Augmented": {
+    "train": {
+      "images": 1852,
+      "label_files": 1852,
+      "with_mask": 4142,
+      "without_mask": 4000
+    },
+    "val": {
+      "images": 258,
+      "label_files": 258,
+      "with_mask": 654,
+      "without_mask": 532
+    },
+    "test_kaggle": {
+      "images": 123,
+      "label_files": 123,
+      "with_mask": 416,
+      "without_mask": 116
+    },
+    "test_VN": {
+      "images": 136,
+      "label_files": 136,
+      "with_mask": 196,
+      "without_mask": 370
+    }
+  }
+}

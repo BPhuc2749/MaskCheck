@@ -1,0 +1,62 @@
+run_name: ssdlite_mbv3__BoMix_Aug__img512
+model: ssdlite_mbv3
+arch: SSDLite320-MobileNetV3-Large (torchvision, COCO pretrained)
+dataset: BoMix_Aug
+dataset_root: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented
+train_yaml: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_kaggle.yaml
+test_vn_yaml: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_VN.yaml
+splits:
+  train: images/train
+  val: images/val
+  test_kaggle: images/test_kaggle
+  test_VN: images/test_VN
+classes:
+  0: with_mask
+  1: without_mask
+num_classes: 2
+seed: 42
+input_size: 512
+augmentation_online:
+  ssd_random_crop: IoU {0.1,0.3,0.5,0.7,0.9} + random
+  ssd_random_expand: p=0.2, max_scale=3.0
+  horizontal_flip: p=0.5
+  color_jitter: brightness/contrast/saturation 0.2, hue 0.05
+train:
+  epochs: 120
+  batch_per_gpu: 16
+  global_batch: 32
+  optimizer: SGD
+  lr0: 0.001
+  momentum: 0.9
+  weight_decay: 4.0e-05
+  lr_scheduler: LinearLR warmup + CosineAnnealingLR
+  warmup_epochs: 3
+  patience: 25
+  amp: true
+  ema_decay: 0.999
+  workers: 4
+  best_metric: val_map50
+hardware:
+  gpu_count: 2
+  gpu_names:
+  - Tesla T4
+  - Tesla T4
+  ram_total_gib: 31.35
+software:
+  torch: 2.11.0+cu130
+  torchvision: 0.26.0+cu130
+  cuda: '13.0'
+  python: 3.13.16
+results:
+  completed_epochs: 120
+  best_epoch: 118
+  best_val_map50: 0.582895815372467
+  train_seconds: 4400.1
+  best_val_map50_95: 0.2691400609265847
+  best_val_ap75: 0.20860431123411682
+  peak_vram_gib: 0.86
+  n_params: 2220380
+  best_pt_size_mib: 17.26
+  effective_batch: 32
+  lr_used: 0.001
+n_params: 2220380

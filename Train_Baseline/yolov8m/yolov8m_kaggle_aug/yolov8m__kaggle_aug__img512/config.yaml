@@ -1,0 +1,94 @@
+project: MaskCheck
+run_name: yolov8m__kaggle_aug__img512
+model: YOLOv8m
+dataset: kaggle_aug
+classes:
+  0: with_mask
+  1: without_mask
+dataset_counts:
+  train: 1163
+  val: 123
+  test_kaggle: 123
+  test_VN: 136
+checkpoint_selection:
+  metric: validation_mAP50
+  best_epoch: 40
+  best_score: 0.91199
+training:
+  data: /kaggle/input/datasets/phtranth/bokaggle-aug/FaceMaskDetection_Kaggle_Augmented/data_test_kaggle.yaml
+  epochs: 120
+  imgsz: 512
+  batch: 16
+  nbs: 16
+  device:
+  - 0
+  - 1
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  cos_lr: true
+  warmup_epochs: 3.0
+  patience: 25
+  amp: true
+  seed: 42
+  deterministic: true
+  workers: 4
+  cache: false
+  val: true
+  plots: true
+  save: true
+  save_period: 10
+  project: /kaggle/working
+  name: yolov8m__kaggle_aug__img512
+  exist_ok: false
+software:
+  python: 3.13.16
+  pytorch: 2.11.0+cu130
+  cuda: '13.0'
+  ultralytics: 8.4.202
+hardware:
+  gpus:
+  - device_index: 0
+    name: Tesla T4
+    total_vram_gib: 14.562
+  - device_index: 1
+    name: Tesla T4
+    total_vram_gib: 14.562
+  observed_gpu_mem_log_gib: 2.54
+  true_historical_peak_vram_gib: null
+  system_ram_total_gib: 31.347
+  system_ram_measurement_note: Total system RAM measured during packaging in the Kaggle
+    environment, not historical peak RAM during training.
+duration:
+  seconds_to_last_logged_epoch: 1030.91
+  log_reported_training_hours: 0.287
+evaluation_protocol:
+  model: yolov8m
+  dataset: kaggle_aug
+  checkpoint: /kaggle/working/yolov8m__kaggle_aug__img512/weights/best.pt
+  selected_on: val_only
+  imgsz: 512
+  confidence_fixed: 0.48348348348348347
+  nms_iou: 0.7
+  gt_match_iou: 0.5
+  precision: fp16
+  device: cuda:0
+  max_det: 300
+  matching: greedy_confidence_desc_same_class_one_to_one
+  ap_confidence: 0.001
+  class_names:
+    '0': with_mask
+    '1': without_mask
+  note: Fixed-threshold P/R/F1/TP/FP/FN are separate from Ultralytics AP/mAP curve
+    evaluation.
+weights:
+  best:
+    filename: best.pt
+    size_bytes: 52004562
+    sha256: 099cc218a9a6b414bb24e71b8fa399df78b48ab6e07de5045e616075bd16386b
+  last:
+    filename: last.pt
+    size_bytes: 52004562
+    sha256: 37a29bcbcea2996bc3eb421614c819eb0a05c490075af29ac58881100fcf75c4

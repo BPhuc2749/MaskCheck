@@ -1,0 +1,54 @@
+run_name: yolov8s-bifpn__BoMix_Aug__img512
+model: yolov8s-bifpn
+dataset: BoMix_Aug
+dataset_root: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented
+train_data_yaml: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_kaggle.yaml
+test_kaggle_yaml: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_kaggle.yaml
+test_vn_yaml: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_VN.yaml
+model_yaml: /kaggle/working/MaskCheck_Training_Preflight/yolov8s-bifpn.yaml
+weights_path: /kaggle/working/yolov8s.pt
+ultralytics_version: 8.4.204
+validation_metric_for_best: metrics/mAP50(B)
+train_args:
+  data: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/data_test_kaggle.yaml
+  epochs: 120
+  imgsz: 512
+  batch: 16
+  nbs: 16
+  device:
+  - 0
+  - 1
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  cos_lr: true
+  warmup_epochs: 3.0
+  patience: 25
+  amp: true
+  seed: 42
+  deterministic: true
+  workers: 4
+  cache: false
+  val: true
+  plots: true
+  save: true
+  save_period: 10
+  project: /kaggle/working
+  name: yolov8s-bifpn__BoMix_Aug__img512
+  exist_ok: false
+phases:
+- name: phase1
+  epochs: 40
+  lr0: 0.01
+  freeze: 10
+  weights: /kaggle/working/yolov8s.pt
+  run_suffix: __phase1
+- name: phase2
+  epochs: 80
+  lr0: 0.001
+  freeze: 0
+  weights: /kaggle/working/yolov8s-bifpn__BoMix_Aug__img512__phase1/weights/best.pt
+  run_suffix: ''
+created_at_utc: '2026-11-11T10:41:47.454719+00:00'

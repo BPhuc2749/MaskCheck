@@ -1,0 +1,103 @@
+run_name: yolov5s__mixed_aug__img512
+model: yolov5s
+pretrained: yolov5s.pt (COCO)
+data_code: mixed_aug
+data_root: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented
+data_yaml: /kaggle/working/data_mixed_aug.yaml
+input_size: 512
+epochs_max: 100
+batch_size_global: 32
+optimizer: SGD
+lr0: 0.01
+lrf: 0.01
+weight_decay: 0.0005
+lr_scheduler: cosine (--cos-lr) sau warmup
+warmup_epochs: 3
+momentum: 0.9
+early_stopping:
+  patience: 20
+  metric: mAP@0.5 (val)
+best_checkpoint_metric: mAP@0.5 (val)
+amp: tự động bật trên GPU CUDA (YOLOv5)
+seed: 42
+class_map:
+  '0': with_mask
+  '1': without_mask
+augmentation_online_hyp:
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  box: 0.05
+  cls: 0.5
+  cls_pw: 1.0
+  obj: 1.0
+  obj_pw: 1.0
+  iou_t: 0.2
+  anchor_t: 4.0
+  fl_gamma: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+  copy_paste: 0.0
+system:
+  gpu: 'Tesla T4, 15360 MiB, 580.178.04
+
+    Tesla T4, 15360 MiB, 580.178.04'
+  ram_gb: 33.7
+  cpu_count: 4
+  python: 3.13.16
+  torch: 2.11.0+cu130
+  cuda: '13.0'
+  yolov5_commit: 0a85386d
+inference:
+  nms_iou: 0.5
+  nms_grid_val_mAP50:
+    '0.45': 0.8797187709919212
+    '0.5': 0.8799254543788011
+    '0.6': 0.879190313293529
+    '0.7': 0.8749365283621506
+  conf_threshold: 0.556
+  conf_selection: conf cho macro-F1 cao nhất trên val; NMS-IoU cho val mAP@0.5 cao
+    nhất; cố định khi test
+  map_conf: 0.001
+  max_det: 100
+train_time_min: 39.0
+peak_vram_mb: 3971
+epochs_run: 56
+params_million: 7.016
+weights_size_mb: 14.33
+results:
+  val:
+    mAP50: 0.8799
+    mAP50_95: 0.5077
+    AP75: 0.52
+    precision_macro: 0.9387
+    recall_macro: 0.8168
+    f1_macro: 0.8733
+  test_kaggle:
+    mAP50: 0.8703
+    mAP50_95: 0.5493
+    AP75: 0.6296
+    precision_macro: 0.9295
+    recall_macro: 0.8166
+    f1_macro: 0.8681
+  test_VN:
+    mAP50: 0.8502
+    mAP50_95: 0.4715
+    AP75: 0.4493
+    precision_macro: 0.9152
+    recall_macro: 0.7645
+    f1_macro: 0.833

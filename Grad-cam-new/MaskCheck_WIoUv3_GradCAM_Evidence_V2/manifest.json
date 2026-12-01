@@ -1,0 +1,90 @@
+{
+  "model": "YOLOv8s + WIoU v3 original",
+  "experiment": "GradCAM_V2_Figure01_replaced",
+  "checkpoint_sha256": "6ab208a780907bf47e605cb69ad01477f8f6c75782b31edc4492e6557d876c28",
+  "selected_cases_sha256": "888c63621e9a65e4b3ad4fee3609175b6ddf06bcf31cf606b6211a1d254169ea",
+  "model_not_included": true,
+  "dataset_not_included": true,
+  "files": [
+    {
+      "path": "faithfulness_cases.json",
+      "sha256": "43bf02e87f5e02042c845e41aa442aa4c81d6580d5a14c9bc680bedbcc1ccc0b",
+      "bytes": 19994
+    },
+    {
+      "path": "faithfulness_per_case.csv",
+      "sha256": "207dc4308590d4eebc40165b56f736ba947ed536658d290f14cad0d3bbe443be",
+      "bytes": 1145
+    },
+    {
+      "path": "faithfulness_summary.json",
+      "sha256": "b306bf36306f4ce4a4ab525fe3a00de622f7d24633609322b53da80f5d3223d0",
+      "bytes": 981
+    },
+    {
+      "path": "figures/Deletion_Insertion_6_Cases.png",
+      "sha256": "988981174d7a674ad6a8e043a4c859c1c78e6fb3bce08d587926c6ffbdfdda9a",
+      "bytes": 349518
+    },
+    {
+      "path": "figures/Figure_01_correct_TP.png",
+      "sha256": "8c51d7f9be47d78adc9cc6284c8425832c324e669961df3a7e5e590c027fe7e5",
+      "bytes": 1608838
+    },
+    {
+      "path": "figures/Figure_02_correct_TP.png",
+      "sha256": "d8eaed8599ddb41e5ab70aa9758322f0e3bae84852aa244b38a5dad42d7380d7",
+      "bytes": 1268774
+    },
+    {
+      "path": "figures/Figure_03_correct_TP.png",
+      "sha256": "707e8ec9a922b77edc0f001b43997cef7b6224ad9953e0f95c26bb9457011127",
+      "bytes": 1017691
+    },
+    {
+      "path": "figures/Figure_04_wrong_class.png",
+      "sha256": "711adb00252cf02d79946c91976d319b319e43e375198ea26db36da02c20bb0e",
+      "bytes": 1412269
+    },
+    {
+      "path": "figures/Figure_05_localization.png",
+      "sha256": "0d44f870e3f1f9f21b523ad9e629910382f425fc26afbffb1ebf88739a2e9075",
+      "bytes": 1184584
+    },
+    {
+      "path": "figures/Figure_06_false_positive.png",
+      "sha256": "bc69b55bbfdd3a2d1c9948bd723953c1145915f76a762542430da497e87e968b",
+      "bytes": 1570505
+    },
+    {
+      "path": "gradcam_cases.npz",
+      "sha256": "5672ba3674dfad2b9c8c2bfb57c7707991d603c83dbee2b854b86ce1f1d9fb7b",
+      "bytes": 3616851
+    },
+    {
+      "path": "gradcam_metadata.json",
+      "sha256": "4a8cfa51a4321622f11f6734f6daf0b6a29d5425cdbe6bccbc600b5f16c7e561",
+      "bytes": 1842
+    },
+    {
+      "path": "qualitative_review_template.csv",
+      "sha256": "34e8202826afb109397da108f48cb6005e1c5c1fb8f8f6cfec628817eb7f675b",
+      "bytes": 377
+    },
+    {
+      "path": "scan_cases.json",
+      "sha256": "f063508d2e312edfb8e04c47ffc41549cd18b734e04e2124123f0306db64f1e0",
+      "bytes": 613498
+    },
+    {
+      "path": "section_4_8_draft_V2.md",
+      "sha256": "80df7650d33a674dd705757bca640c47be50612535740e0f3b97622b74a97842",
+      "bytes": 3845
+    },
+    {
+      "path": "selected_6_cases.json",
+      "sha256": "888c63621e9a65e4b3ad4fee3609175b6ddf06bcf31cf606b6211a1d254169ea",
+      "bytes": 3926
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+path: /kaggle/input/datasets/phtranth/bokaggle-aug/FaceMaskDetection_Kaggle_Augmented
+
+train: images/train
+val: images/val
+test: images/test_VN
+
+nc: 2
+names:
+  0: with_mask
+  1: without_mask

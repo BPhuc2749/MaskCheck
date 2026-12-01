@@ -1,0 +1,312 @@
+[
+  {
+    "id": "yolov8s_aug",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "/mnt/e/TGMT/MaskCheck/Train_Baseline/yolov8s/yolov8s_mixed_aug/yolov8s_mixed_aug/weights/best.pt",
+    "dataset": "/mnt/e/TGMT/MaskCheck/MaskCheck_Augmented",
+    "checkpoint_sha256": "e0840c65cb840e9162c7e223522ae8e9293272bec14d9658495931e6eb573f56",
+    "parameter_count": 11126358,
+    "parameter_count_unfused": 11136374,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 11.231583536666392,
+      "median_ms": 10.72329200000155,
+      "p95_ms": 14.235143550006057,
+      "std_ms": 1.434013932159559,
+      "fps": 89.03464028339558
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 31.02832391333417,
+      "median_ms": 25.84043899999955,
+      "p95_ms": 59.062413800000265,
+      "std_ms": 14.317650190795149,
+      "fps": 32.22861804566434
+    }
+  },
+  {
+    "id": "yolov8s_wiou_retrain",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "/mnt/e/TGMT/MaskCheck/Train_CaiTien/yolov8s_WIoU/yolov8s_WIoU/weights/best.pt",
+    "dataset": "/mnt/e/TGMT/MaskCheck/MaskCheck_Augmented",
+    "checkpoint_sha256": "6ab208a780907bf47e605cb69ad01477f8f6c75782b31edc4492e6557d876c28",
+    "parameter_count": 11126358,
+    "parameter_count_unfused": 11136374,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 11.044023519999845,
+      "median_ms": 10.635228500007088,
+      "p95_ms": 13.338972450003443,
+      "std_ms": 1.4335180994023418,
+      "fps": 90.54671046191451
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 30.258809816665938,
+      "median_ms": 25.113921500000913,
+      "p95_ms": 57.986407399992856,
+      "std_ms": 14.561004802860984,
+      "fps": 33.04822648540593
+    }
+  },
+  {
+    "id": "yolov8s_ca_retrain",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "/mnt/e/TGMT/MaskCheck/Train_CaiTien/yolov8s_ca/yolov8s-ca/weights/best.pt",
+    "dataset": "/mnt/e/TGMT/MaskCheck/MaskCheck_Augmented",
+    "checkpoint_sha256": "309fff7b47dc104c34022b8dee15a6db823a535b0b865783823c0ae7fb7cb4c9",
+    "parameter_count": 11162038,
+    "parameter_count_unfused": 11172054,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 11.746100266665895,
+      "median_ms": 11.219023999998967,
+      "p95_ms": 14.816704449985714,
+      "std_ms": 1.5682230692743289,
+      "fps": 85.13463850107657
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 30.898525796666878,
+      "median_ms": 26.33565800000781,
+      "p95_ms": 56.25220139999883,
+      "std_ms": 14.527718586783744,
+      "fps": 32.36400359618041
+    }
+  },
+  {
+    "id": "yolov8s_p2_ver3",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "/mnt/e/TGMT/MaskCheck/Train_CaiTien/yolov8s_p2/yolov8s-p2/weights/best.pt",
+    "dataset": "/mnt/e/TGMT/MaskCheck/MaskCheck_Augmented",
+    "checkpoint_sha256": "5437173f67d3afa5ab1981b066334f9235f81e2dd64edd329b048524c5ceb9df",
+    "parameter_count": 10848408,
+    "parameter_count_unfused": 10859064,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 13.332992336667738,
+      "median_ms": 12.667132500013167,
+      "p95_ms": 17.15586385000094,
+      "std_ms": 1.7653253440259775,
+      "fps": 75.00191815530032
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 31.68373672000053,
+      "median_ms": 27.775807000004704,
+      "p95_ms": 57.024274000005455,
+      "std_ms": 13.511878177617957,
+      "fps": 31.561933771806167
+    }
+  },
+  {
+    "id": "yolov8s_bifpn",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "/mnt/e/TGMT/MaskCheck/Train_CaiTien/yolov8s_bifpn/yolov8s-bifpn__BoMix_Aug__img512/yolov8s-bifpn__BoMix_Aug__img512/weights/best.pt",
+    "dataset": "/mnt/e/TGMT/MaskCheck/MaskCheck_Augmented",
+    "checkpoint_sha256": "74f6e3e7ae5f5b37b33a8b88babf916d5177c5dd1ed130fe4dd92f03517414c7",
+    "parameter_count": 9686111,
+    "parameter_count_unfused": 9695871,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 12.07347755999867,
+      "median_ms": 11.568543499976158,
+      "p95_ms": 14.604200349994302,
+      "std_ms": 1.5312637846732222,
+      "fps": 82.82617787878758
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 31.08322996666838,
+      "median_ms": 26.089972999997713,
+      "p95_ms": 58.42989369998719,
+      "std_ms": 15.054278032718834,
+      "fps": 32.17168875539429
+    }
+  },
+  {
+    "id": "yolov8s_ca_wiou_retrain",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "/mnt/e/TGMT/MaskCheck/Train_CaiTien/yolov8s-ca-wiou/yolov8s-ca-wiou/weights/best.pt",
+    "dataset": "/mnt/e/TGMT/MaskCheck/MaskCheck_Augmented",
+    "checkpoint_sha256": "c9015de509ee210299331366a87acc68c80b62b68ad8d917a498db97a38e891d",
+    "parameter_count": 11162038,
+    "parameter_count_unfused": 11172054,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 11.948294733332148,
+      "median_ms": 11.406253500013008,
+      "p95_ms": 15.802881049989992,
+      "std_ms": 1.9359694906690077,
+      "fps": 83.69395150676195
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 30.647754803332344,
+      "median_ms": 24.824454499992044,
+      "p95_ms": 57.36250995000632,
+      "std_ms": 14.252129595730574,
+      "fps": 32.62881755668671
+    }
+  },
+  {
+    "id": "yolov8s_p2_wiou",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "/mnt/e/TGMT/MaskCheck/Train_CaiTien/yolov8s-p2-wiou/yolov8s-p2-wiou/weights/best.pt",
+    "dataset": "/mnt/e/TGMT/MaskCheck/MaskCheck_Augmented",
+    "checkpoint_sha256": "8c3b4dcc9cd9f0a91250a4fc4bbe10d4cfb1cd396b7e59ea9380ee567535ea50",
+    "parameter_count": 10848408,
+    "parameter_count_unfused": 10859064,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 13.473017266666526,
+      "median_ms": 12.727649499993277,
+      "p95_ms": 16.492716949966283,
+      "std_ms": 1.93576508772822,
+      "fps": 74.22242399065956
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 32.70203166666619,
+      "median_ms": 27.791410000020278,
+      "p95_ms": 59.787012599993275,
+      "std_ms": 14.16746371841374,
+      "fps": 30.57913985874215
+    }
+  },
+  {
+    "id": "yolov8s_bifpn_wiou",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "/mnt/e/TGMT/MaskCheck/Train_CaiTien/yolov8s-bifpn-wiou/yolov8s-bifpn-wiou/weights/best.pt",
+    "dataset": "/mnt/e/TGMT/MaskCheck/MaskCheck_Augmented",
+    "checkpoint_sha256": "2d38f528b66c65e8b921ec551a53dc719658bf2512592280747e29107b410489",
+    "parameter_count": 9686111,
+    "parameter_count_unfused": 9695871,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 12.30629232999945,
+      "median_ms": 11.652021000003288,
+      "p95_ms": 15.785690200047497,
+      "std_ms": 1.7805174412755447,
+      "fps": 81.25924309162292
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 30.974320020000523,
+      "median_ms": 25.758616999993933,
+      "p95_ms": 58.92498690000991,
+      "std_ms": 14.249410044861555,
+      "fps": 32.2848088143432
+    }
+  },
+  {
+    "id": "yolov8s_p2_ca",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "/mnt/e/TGMT/MaskCheck/Train_CaiTien/yolov8s-p2-ca/yolov8s_p2_ca__mixed_aug__img512/final/yolov8s_p2_ca_best.pt",
+    "dataset": "/mnt/e/TGMT/MaskCheck/MaskCheck_Augmented",
+    "checkpoint_sha256": "69d736fa0c2e3609b3e5e99f8132a30ea809d1e6101a70c6c7d06b5850b8c195",
+    "parameter_count": 10662648,
+    "parameter_count_unfused": 10673176,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 13.145410476667507,
+      "median_ms": 12.445625999987442,
+      "p95_ms": 16.216274950009794,
+      "std_ms": 1.8621947635334974,
+      "fps": 76.07217756911841
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 32.06555001666743,
+      "median_ms": 26.419184499985704,
+      "p95_ms": 59.43113720001918,
+      "std_ms": 14.507619817239894,
+      "fps": 31.18611717186225
+    }
+  },
+  {
+    "id": "yolov8s_p2_ca_wiou",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "/mnt/e/TGMT/MaskCheck/Train_CaiTien/yolov8s-p2-ca-wiou/yolov8s_p2_ca_wiou_v3__mixed_aug__img512/final/yolov8s_p2_ca_wiou_v3_best.pt",
+    "dataset": "/mnt/e/TGMT/MaskCheck/MaskCheck_Augmented",
+    "checkpoint_sha256": "102f8b6e4b2f4063ae57ffca964767b3161166d5c7f813add696cf55fc6ee96a",
+    "parameter_count": 10662648,
+    "parameter_count_unfused": 10673176,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 13.255726120000114,
+      "median_ms": 12.57870050000065,
+      "p95_ms": 16.39384574999525,
+      "std_ms": 1.8763795325877572,
+      "fps": 75.43909635332685
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 32.6785840766677,
+      "median_ms": 27.69557250002208,
+      "p95_ms": 61.40458500000818,
+      "std_ms": 14.548575460985065,
+      "fps": 30.60108105216204
+    }
+  }
+]

@@ -1,0 +1,8 @@
+path: /kaggle/input/datasets/phtranth/bomix-og/MaskCheck_Dataset_Final
+train: /kaggle/input/datasets/phtranth/bomix-og/MaskCheck_Dataset_Final/images/train
+val: /kaggle/input/datasets/phtranth/bomix-og/MaskCheck_Dataset_Final/images/val
+nc: 2
+names:
+  0: with_mask
+  1: without_mask
+test: /kaggle/input/datasets/phtranth/bomix-og/MaskCheck_Dataset_Final/images/test_kaggle

@@ -1,0 +1,47 @@
+run_name: yolov8m__kaggle_aug__img512
+model: yolov8m
+pretrained_weights: /kaggle/working/yolov8m.pt
+dataset: kaggle_aug
+dataset_root: /kaggle/input/datasets/phtranth/bokaggle-aug/FaceMaskDetection_Kaggle_Augmented
+validation_metric_for_best: metrics/mAP50(B)
+classes:
+  0: with_mask
+  1: without_mask
+software:
+  ultralytics: 8.4.202
+  torch: 2.11.0+cu130
+  cuda: '13.0'
+hardware:
+  gpu_count: 2
+  gpu_names:
+  - Tesla T4
+  - Tesla T4
+train_args:
+  data: /kaggle/input/datasets/phtranth/bokaggle-aug/FaceMaskDetection_Kaggle_Augmented/data_test_kaggle.yaml
+  epochs: 120
+  imgsz: 512
+  batch: 16
+  nbs: 16
+  device:
+  - 0
+  - 1
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  cos_lr: true
+  warmup_epochs: 3.0
+  patience: 25
+  amp: true
+  seed: 42
+  deterministic: true
+  workers: 4
+  cache: false
+  val: true
+  plots: true
+  save: true
+  save_period: 10
+  project: /kaggle/working
+  name: yolov8m__kaggle_aug__img512
+  exist_ok: false

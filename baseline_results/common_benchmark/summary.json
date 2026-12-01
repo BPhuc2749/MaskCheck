@@ -1,0 +1,312 @@
+[
+  {
+    "id": "yolov5s_aug",
+    "family": "yolov5s",
+    "version": "aug",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov5s\\yolov5s_mixed_aug\\yolov5s_mixed_aug\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\MaskCheck_Augmented",
+    "checkpoint_sha256": "8fa40618bec5d75cb4c1927c04e0780bd333542249828a4b5814ee2d2005200b",
+    "parameter_count": 7015519,
+    "parameter_count_unfused": 7025023,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 7.567943333294049,
+      "median_ms": 5.809700000099838,
+      "p95_ms": 11.871359999895505,
+      "std_ms": 2.7669944578972068,
+      "fps": 132.13629594722886
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 12.508653999987777,
+      "median_ms": 12.8027499995369,
+      "p95_ms": 21.87527000078262,
+      "std_ms": 4.770415391308071,
+      "fps": 79.94465271810837
+    }
+  },
+  {
+    "id": "yolov5s_ori",
+    "family": "yolov5s",
+    "version": "ori",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov5s\\yolov5s_mixed_ori\\yolov5s_mixed_ori\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\MaskCheck_Dataset_Final",
+    "checkpoint_sha256": "58359427a4240dcec198880764575ef04df8d6b46fa38e57d8a0727f5710e663",
+    "parameter_count": 7015519,
+    "parameter_count_unfused": 7025023,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 7.498132999874845,
+      "median_ms": 5.790900000647525,
+      "p95_ms": 10.860415001116053,
+      "std_ms": 2.6707896932477495,
+      "fps": 133.36653271110174
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 12.532019666553728,
+      "median_ms": 12.67340000049444,
+      "p95_ms": 22.05311000107031,
+      "std_ms": 4.867505822884347,
+      "fps": 79.79559772547
+    }
+  },
+  {
+    "id": "yolov5m_aug",
+    "family": "yolov5m",
+    "version": "aug",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov5m\\yolov5m_mixed_aug\\yolov5m__mixed_aug__img512\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\MaskCheck_Augmented",
+    "checkpoint_sha256": "e2f8cb9f36a188219ec13223129c1b960795bd390817fde26a0863abc3381fa9",
+    "parameter_count": 20856975,
+    "parameter_count_unfused": 20875359,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 13.066738333206255,
+      "median_ms": 12.602600001628161,
+      "p95_ms": 14.827569999579282,
+      "std_ms": 2.4782032719056852,
+      "fps": 76.53019250096399
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 17.104992333236925,
+      "median_ms": 15.825749998839456,
+      "p95_ms": 23.534479999216273,
+      "std_ms": 3.355752360875279,
+      "fps": 58.4624640875686
+    }
+  },
+  {
+    "id": "yolov5m_ori",
+    "family": "yolov5m",
+    "version": "ori",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov5m\\yolov5m_mixed_ori\\yolov5m__mixed_ori__img512\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\MaskCheck_Dataset_Final",
+    "checkpoint_sha256": "84cebdef748b10b68f92744e8c992cc6e7a1b85501742585f06f461782e86028",
+    "parameter_count": 20856975,
+    "parameter_count_unfused": 20875359,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 12.786873333304053,
+      "median_ms": 12.78075000118406,
+      "p95_ms": 14.253674998508359,
+      "std_ms": 0.9613990099396382,
+      "fps": 78.20520106314417
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 17.225657999939965,
+      "median_ms": 16.210049998335307,
+      "p95_ms": 24.41877499841212,
+      "std_ms": 3.530561779802214,
+      "fps": 58.05293475601833
+    }
+  },
+  {
+    "id": "yolov8s_aug",
+    "family": "yolov8s",
+    "version": "aug",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov8s\\yolov8s_mixed_aug\\yolov8s_mixed_aug\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\MaskCheck_Augmented",
+    "checkpoint_sha256": "e0840c65cb840e9162c7e223522ae8e9293272bec14d9658495931e6eb573f56",
+    "parameter_count": 11126358,
+    "parameter_count_unfused": 11136374,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 9.614927999912956,
+      "median_ms": 9.232349999365397,
+      "p95_ms": 11.516150001443748,
+      "std_ms": 2.169538022486573,
+      "fps": 104.00493898748415
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 13.548463333281688,
+      "median_ms": 13.108549999742536,
+      "p95_ms": 21.286969998800487,
+      "std_ms": 3.7974855069334947,
+      "fps": 73.80910848712328
+    }
+  },
+  {
+    "id": "yolov8s_ori",
+    "family": "yolov8s",
+    "version": "ori",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov8s\\yolov8s_mixed_ori\\yolov8s__mixed_ori\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\MaskCheck_Dataset_Final",
+    "checkpoint_sha256": "217931e9422502b67db143b426d7d73fb5e23d3230d6820acdea999a148fe58d",
+    "parameter_count": 11126358,
+    "parameter_count_unfused": 11136374,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 9.607885666749402,
+      "median_ms": 9.129099998972379,
+      "p95_ms": 12.559919999330305,
+      "std_ms": 2.154688341772678,
+      "fps": 104.08117193367124
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 14.246080000072348,
+      "median_ms": 13.342850001208717,
+      "p95_ms": 21.92658000130905,
+      "std_ms": 4.889752329965348,
+      "fps": 70.19474830935398
+    }
+  },
+  {
+    "id": "yolov8m_aug",
+    "family": "yolov8m",
+    "version": "aug",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov8m\\yolov8m_mix_aug\\yolov8m__mixed_aug__img512\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\MaskCheck_Augmented",
+    "checkpoint_sha256": "d3c079fee0da075bf895deaf9b6a367af27dad9b4d33caad630f9d521e221ce4",
+    "parameter_count": 25840918,
+    "parameter_count_unfused": 25857478,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 17.611869333316765,
+      "median_ms": 17.31015000223124,
+      "p95_ms": 19.754120000106923,
+      "std_ms": 1.196263407673984,
+      "fps": 56.77988980467154
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 22.414926999845193,
+      "median_ms": 21.311700000296696,
+      "p95_ms": 28.261229999952775,
+      "std_ms": 3.2756735442100253,
+      "fps": 44.61312767188162
+    }
+  },
+  {
+    "id": "yolov8m_ori",
+    "family": "yolov8m",
+    "version": "ori",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\yolov8m\\yolov8m_mix_ori\\yolov8m__mixed_ori__img512\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\MaskCheck_Dataset_Final",
+    "checkpoint_sha256": "bd44674912c47365c3018fd440f76da0a270e9168330b9e3416204aa095f81c6",
+    "parameter_count": 25840918,
+    "parameter_count_unfused": 25857478,
+    "native_network_size": [
+      512,
+      512
+    ],
+    "fused": true,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 18.382727666758,
+      "median_ms": 17.944350001926068,
+      "p95_ms": 21.891179997510335,
+      "std_ms": 1.7150618292703932,
+      "fps": 54.398891074708565
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 22.244203666753794,
+      "median_ms": 21.399400000518654,
+      "p95_ms": 27.81601500228135,
+      "std_ms": 3.09740169923366,
+      "fps": 44.95553156144676
+    }
+  },
+  {
+    "id": "SSDMobileNet_aug",
+    "family": "SSDMobileNet",
+    "version": "aug",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\SSDMobileNet\\MaskCheck_BoMix_Aug\\ssdlite_mbv3__BoMix_Aug__img512\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\MaskCheck_Augmented",
+    "checkpoint_sha256": "dc35d1797a9b7a68a3097bb2808f11834046934d08b74f903fe4bbbcccb597e6",
+    "parameter_count": 2220380,
+    "parameter_count_unfused": 2220380,
+    "native_network_size": [
+      320,
+      320
+    ],
+    "fused": false,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 13.984301999977712,
+      "median_ms": 11.446549999163835,
+      "p95_ms": 25.949970003239287,
+      "std_ms": 5.702990512658824,
+      "fps": 71.50875317206349
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 20.84624899991468,
+      "median_ms": 19.060549997448106,
+      "p95_ms": 33.56301499916299,
+      "std_ms": 7.521289402829146,
+      "fps": 47.970260741109485
+    }
+  },
+  {
+    "id": "SSDMobileNet_ori",
+    "family": "SSDMobileNet",
+    "version": "ori",
+    "checkpoint": "E:\\TGMT\\MaskCheck\\Train_Baseline\\SSDMobileNet\\MaskCheck_BoMix_OG\\ssdlite_mbv3__BoMix_OG__img512\\weights\\best.pt",
+    "dataset": "E:\\TGMT\\MaskCheck\\MaskCheck_Dataset_Final",
+    "checkpoint_sha256": "7c2fdbf867dd19d9538828989cf31ea893f71a3a212971bb8dde8a7f23016d03",
+    "parameter_count": 2220380,
+    "parameter_count_unfused": 2220380,
+    "native_network_size": [
+      320,
+      320
+    ],
+    "fused": false,
+    "preloaded_inference": {
+      "n": 300,
+      "mean_ms": 15.2114003334403,
+      "median_ms": 11.611300000367919,
+      "p95_ms": 26.342194998687777,
+      "std_ms": 6.129625916614278,
+      "fps": 65.74016711674001
+    },
+    "image_pipeline": {
+      "n": 300,
+      "mean_ms": 22.660854333322884,
+      "median_ms": 23.8534999989497,
+      "p95_ms": 34.2407349984569,
+      "std_ms": 7.5746066573728195,
+      "fps": 44.128962893049255
+    }
+  }
+]

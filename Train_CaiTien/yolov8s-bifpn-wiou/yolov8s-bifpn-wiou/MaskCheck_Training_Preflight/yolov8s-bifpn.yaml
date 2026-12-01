@@ -1,0 +1,44 @@
+# YOLOv8s-BiFPN - Ultralytics 8.4.204
+# Bien the theo Bang 3.3 (file Nhom_04): thay neck PAN-FPN bang BiFPN
+# co trong so hoc duoc tai cac muc P3-P5; giu backbone va ba dau phat hien.
+# Backbone + scales copy nguyen tu ultralytics/cfg/models/v8/yolov8.yaml.
+# Ten file quyet dinh scale: 'yolov8s-bifpn.yaml' -> scale 's'
+# (depth 0.33, width 0.50, max_channels 1024).
+# O scale s: P3=128, P4=256, P5=512; BiFPN dua ve rong thong nhat 256
+# (arg 512 * width 0.50); Detect nhan [256, 256, 256].
+
+# Parameters
+nc: 2 # so lop: with_mask, without_mask
+scales: # model compound scaling constants
+  # [depth, width, max_channels]
+  n: [0.33, 0.25, 1024]
+  s: [0.33, 0.50, 1024]
+  m: [0.67, 0.75, 768]
+  l: [1.00, 1.00, 512]
+  x: [1.00, 1.25, 512]
+
+# YOLOv8.0 backbone (giu nguyen)
+backbone:
+  # [from, repeats, module, args]
+  - [-1, 1, Conv, [64, 3, 2]] # 0-P1/2
+  - [-1, 1, Conv, [128, 3, 2]] # 1-P2/4
+  - [-1, 3, C2f, [128, True]]
+  - [-1, 1, Conv, [256, 3, 2]] # 3-P3/8
+  - [-1, 6, C2f, [256, True]]
+  - [-1, 1, Conv, [512, 3, 2]] # 5-P4/16
+  - [-1, 6, C2f, [512, True]]
+  - [-1, 1, Conv, [1024, 3, 2]] # 7-P5/32
+  - [-1, 3, C2f, [1024, True]]
+  - [-1, 1, SPPF, [1024, 5]] # 9
+
+# YOLOv8.0 head: BiFPN thay PAN-FPN
+head:
+  # [from, repeats, module, args]
+  # BiFPN nhan [P3 (layer 4), P4 (layer 6), P5 (layer 9)],
+  # tra [P3_out, P4_out, P5_out] (moi muc 256 kenh o scale s).
+  - [[4, 6, 9], 1, BiFPN, [512]] # 10 - BiFPN(P3, P4, P5)
+  # Index tach 3 muc ra cua BiFPN thanh 3 tensor rieng cho Detect.
+  - [10, 1, Index, [256, 0]] # 11 - P3_out
+  - [10, 1, Index, [256, 1]] # 12 - P4_out
+  - [10, 1, Index, [256, 2]] # 13 - P5_out
+  - [[11, 12, 13], 1, Detect, [nc]] # 14 - Detect(P3, P4, P5)

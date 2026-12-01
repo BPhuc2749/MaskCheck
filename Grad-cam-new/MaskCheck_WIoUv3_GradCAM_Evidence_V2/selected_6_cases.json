@@ -1,0 +1,141 @@
+{
+  "checkpoint_sha256": "6ab208a780907bf47e605cb69ad01477f8f6c75782b31edc4492e6557d876c28",
+  "selection_protocol": "V2: replace Figure 01 post-hoc for visual clarity with reviewed TP on Test VN; preserve exact original Figures 02–06. This is a curated illustration, not a random/independent sample or Test tuning.",
+  "old_figure_01": "maksssksksss171.PNG",
+  "new_figure_01": "804_png.rf.6def4eabe474103082a27fdebe351367.jpg",
+  "cases": [
+    {
+      "kind": "correct_TP",
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "confidence": 0.9315077066421509,
+      "iou": 0.7490935530448741,
+      "split": "test_VN",
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_VN/804_png.rf.6def4eabe474103082a27fdebe351367.jpg",
+      "pred_class": 0,
+      "pred_box": [
+        67.30496215820312,
+        103.76492309570312,
+        205.11892700195312,
+        356.354736328125
+      ],
+      "gt_class": 0,
+      "gt_box": [
+        89.75,
+        96.25,
+        213.25,
+        348.75
+      ]
+    },
+    {
+      "kind": "correct_TP",
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "confidence": 0.9455692172050476,
+      "iou": 0.9232154251223672,
+      "split": "test_VN",
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_VN/306_png.rf.3e66f87fbca7a673f1caf22abcd1ad8b.jpg",
+      "pred_class": 1,
+      "pred_box": [
+        213.136474609375,
+        64.84359741210938,
+        335.51324462890625,
+        365.15679931640625
+      ],
+      "gt_class": 1,
+      "gt_box": [
+        211.5,
+        57.0,
+        339.5,
+        368.0
+      ]
+    },
+    {
+      "kind": "correct_TP",
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "confidence": 0.9405025243759155,
+      "iou": 0.9307049892687664,
+      "split": "test_kaggle",
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_kaggle/maksssksksss716.PNG",
+      "pred_class": 1,
+      "pred_box": [
+        197.4961700439453,
+        218.6917266845703,
+        330.48577880859375,
+        384.28765869140625
+      ],
+      "gt_class": 1,
+      "gt_box": [
+        192.27993344,
+        222.72000000000003,
+        330.51993856000007,
+        382.72
+      ]
+    },
+    {
+      "kind": "wrong_class",
+      "pred_idx": 7,
+      "gt_idx": 3,
+      "confidence": 0.6461039781570435,
+      "iou": 0.5831199386940784,
+      "split": "test_VN",
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_VN/8_jpg.rf.1adfcf4bfb5b4e8b020150192a0c7ffd.jpg",
+      "pred_class": 1,
+      "pred_box": [
+        103.77059936523438,
+        162.94140625,
+        125.89794921875,
+        204.52120971679688
+      ],
+      "gt_class": 0,
+      "gt_box": [
+        111.25,
+        164.0,
+        125.75,
+        201.0
+      ]
+    },
+    {
+      "kind": "localization",
+      "pred_idx": 6,
+      "gt_idx": 0,
+      "confidence": 0.6992554068565369,
+      "iou": 0.4623007752681201,
+      "split": "test_kaggle",
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_kaggle/maksssksksss516.PNG",
+      "pred_class": 0,
+      "pred_box": [
+        100.64094543457031,
+        211.68136596679688,
+        136.2200164794922,
+        257.418212890625
+      ],
+      "gt_class": 0,
+      "gt_box": [
+        113.92,
+        215.68014399999998,
+        142.08,
+        254.080048
+      ]
+    },
+    {
+      "kind": "false_positive",
+      "pred_idx": 5,
+      "gt_idx": null,
+      "confidence": 0.7591842412948608,
+      "iou": 0.0,
+      "split": "test_VN",
+      "image": "/kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented/images/test_VN/903_png.rf.d61228e514339fb2cd7d849caabea630.jpg",
+      "pred_class": 1,
+      "pred_box": [
+        19.343658447265625,
+        315.671142578125,
+        67.09803009033203,
+        370.8345947265625
+      ],
+      "gt_class": null,
+      "gt_box": null
+    }
+  ]
+}

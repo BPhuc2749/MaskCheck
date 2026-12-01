@@ -1,0 +1,218 @@
+model: yolov8m
+pretrained: yolov8m.pt
+data_code: mixed_aug
+data_root: /kaggle/input/datasets/phtranth/bomix-aug/MaskCheck_Augmented
+input: 512
+seed: 42
+global_batch: 16
+nominal_batch: 16
+gpu_count: 1
+checkpoint_selection: maximum validation mAP50; last checkpoint on equal-score ties
+loss: 'YOLOv8 detection baseline: CIoU box regression + BCE classification + DFL'
+offline_augmentation: Provided input is used unchanged; DATA_CODE must match its actual
+  provenance.
+online_augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 10
+training:
+  data: /kaggle/working/yolov8m__mixed_aug__img512/data/data_val.yaml
+  imgsz: 512
+  epochs: 150
+  batch: 16
+  nbs: 16
+  device: 0
+  workers: 2
+  optimizer: SGD
+  lr0: 0.01
+  momentum: 0.9
+  lrf: 0.01
+  weight_decay: 0.0005
+  cos_lr: true
+  warmup_epochs: 3.0
+  warmup_momentum: 0.9
+  patience: 25
+  seed: 42
+  deterministic: true
+  amp: true
+  pretrained: true
+  save: true
+  save_period: -1
+  plots: true
+  val: true
+  cache: false
+  project: /kaggle/working/yolov8m__mixed_aug__img512
+  name: train
+  exist_ok: true
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 10
+threshold_selection:
+  split: val
+  criterion: macro F1, confidence-greedy matching IoU>=0.5
+  confidence_grid:
+  - 0.1
+  - 0.2
+  - 0.25
+  - 0.35
+  - 0.5
+  nms_grid:
+  - 0.5
+  - 0.6
+  - 0.7
+hardware:
+  gpu: Tesla T4
+  gpu_vram_GB: 14.56219482421875
+  system_RAM_GB: 31.346595764160156
+  cpu: x86_64
+  os: Linux-6.18.55+-x86_64-with-glibc2.39
+versions:
+  python: 3.13.16
+  ultralytics: 8.3.200
+  torch: 2.11.0+cu130
+  CUDA: '13.0'
+  opencv: 4.14.0
+resolved_training_args:
+  task: detect
+  mode: train
+  model: yolov8m.pt
+  data: /kaggle/working/yolov8m__mixed_aug__img512/data/data_val.yaml
+  epochs: 150
+  time: null
+  patience: 25
+  batch: 16
+  imgsz: 512
+  save: true
+  save_period: -1
+  cache: false
+  device: '0'
+  workers: 2
+  project: /kaggle/working/yolov8m__mixed_aug__img512
+  name: train
+  exist_ok: true
+  pretrained: true
+  optimizer: SGD
+  verbose: true
+  seed: 42
+  deterministic: true
+  single_cls: false
+  rect: false
+  cos_lr: true
+  close_mosaic: 10
+  resume: false
+  amp: true
+  fraction: 1.0
+  profile: false
+  freeze: null
+  multi_scale: false
+  compile: false
+  overlap_mask: true
+  mask_ratio: 4
+  dropout: 0.0
+  val: true
+  split: val
+  save_json: false
+  conf: null
+  iou: 0.7
+  max_det: 300
+  half: false
+  dnn: false
+  plots: true
+  source: null
+  vid_stride: 1
+  stream_buffer: false
+  visualize: false
+  augment: false
+  agnostic_nms: false
+  classes: null
+  retina_masks: false
+  embed: null
+  show: false
+  save_frames: false
+  save_txt: false
+  save_conf: false
+  save_crop: false
+  show_labels: true
+  show_conf: true
+  show_boxes: true
+  line_width: null
+  format: torchscript
+  keras: false
+  optimize: false
+  int8: false
+  dynamic: false
+  simplify: true
+  opset: null
+  workspace: null
+  nms: false
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  warmup_momentum: 0.9
+  warmup_bias_lr: 0.1
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+  pose: 12.0
+  kobj: 1.0
+  nbs: 16
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  bgr: 0.0
+  mosaic: 1.0
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  copy_paste_mode: flip
+  auto_augment: randaugment
+  erasing: 0.4
+  cfg: null
+  tracker: botsort.yaml
+  save_dir: /kaggle/working/yolov8m__mixed_aug__img512/train
+training_result:
+  train_seconds: 6994.321531213
+  epochs_completed: 133
+  max_val_mAP50: 0.90819
+  peak_VRAM_allocated_GB: 4.277617454528809
+  peak_VRAM_reserved_GB: 5.388671875
+  peak_VRAM_method: torch.cuda max counters during training, current process
+  actual_AMP: true
+  parameters: 25857478
+  best_weights_bytes: 52012562
+  last_weights_bytes: 52012562
+selected_thresholds:
+  confidence: 0.35
+  nms_iou: 0.5
+  val_macro_F1: 0.8688534577550595

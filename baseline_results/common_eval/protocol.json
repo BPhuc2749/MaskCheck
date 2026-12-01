@@ -1,0 +1,25 @@
+{
+  "imgsz": 512,
+  "precision": "fp32",
+  "batch": 1,
+  "ap_confidence": 0.001,
+  "nms_iou": 0.6,
+  "max_det": 300,
+  "ap_iou_thresholds": [
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.8999999999999999,
+    0.95
+  ],
+  "ap_method": "101-point interpolated precision envelope; trapezoidal integration",
+  "matching": "confidence-descending same-class greedy one-to-one, independently at each IoU",
+  "calibration": "1000 thresholds from 0.001 to 0.999; maximize validation macro-F1; smallest threshold on ties",
+  "test_used_for_selection": false,
+  "preprocessing": "YOLO letterbox 512 square; SSD external resize 512 followed by native trained transform 320"
+}

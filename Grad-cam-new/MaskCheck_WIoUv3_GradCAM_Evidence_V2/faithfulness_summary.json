@@ -1,0 +1,23 @@
+{
+  "model": "YOLOv8s + WIoU v3 original",
+  "experiment": "GradCAM_V2_Figure01_replaced",
+  "checkpoint_sha256": "6ab208a780907bf47e605cb69ad01477f8f6c75782b31edc4492e6557d876c28",
+  "selected_cases_sha256": "888c63621e9a65e4b3ad4fee3609175b6ddf06bcf31cf606b6211a1d254169ea",
+  "dataset": "MaskCheck_Augmented",
+  "n_examples": 6,
+  "n_correct": 3,
+  "n_incorrect": 3,
+  "confidence_threshold": 0.25,
+  "match_iou": 0.5,
+  "mean_deletion_auc": 0.4904841208338724,
+  "mean_insertion_auc": 0.5617238721959142,
+  "mean_faithfulness_index": 0.5356198756810209,
+  "mean_random_faithfulness_index": 0.4885283555895046,
+  "mean_correct_index": 0.5016696096965595,
+  "mean_incorrect_index": 0.5695701416654824,
+  "cases_over_random": 4,
+  "index_definition": "0.5 * ((1 - deletion AUC) + insertion AUC), scores normalized to original and clipped",
+  "figure_01_replaced_posthoc_for_visual_clarity": true,
+  "qualitative_review_status": "pending_after_figures",
+  "model_unchanged": true
+}
